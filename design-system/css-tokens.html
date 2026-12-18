@@ -1,0 +1,190 @@
+<style>
+/* ==========================================================================
+   KASTICE DESIGN SYSTEM · 1 of 4 · TOKENS AND BASE
+   Included by both Index.html and Admin.html.
+   Change a value here and it changes everywhere.
+
+   Files:  css-tokens      (this file)  variables, reset, typography
+           css-components  buttons, inputs, badges, tables, drawers, toasts
+           css-site        storefront layout and components
+           css-admin       admin layout and components
+
+   Conventions
+   - Components use BEM-style names:  .block  .block__element  .block--modifier
+   - State classes are shared:        .on  .is-open  .is-locked  .is-armed
+   - No inline styles in markup. Use a component class or a utility below.
+   ========================================================================== */
+
+:root {
+  /* ---- Brand palette (raw values, do not use directly in components) ---- */
+  --c-wine: #610127;          /* navigation surface, matches the logo background */
+  --c-burgundy: #491426;      /* footer, toasts, tooltips */
+  --c-maroon: #681F36;        /* primary action */
+  --c-maroon-hover: #7A2842;
+  --c-pink: #E8B8C2;          /* dusty baby pink */
+  --c-blush: #F8E9EC;         /* soft blush */
+  --c-ivory: #FFFCFA;         /* page background */
+  --c-white: #FFFFFF;
+  --c-ink: #292329;
+  --c-muted: #766B6F;
+  --c-line: #EBDFE2;
+
+  /* ---- Semantic roles (use these in components) ---- */
+  --bg: var(--c-ivory);
+  --surface: var(--c-white);
+  --surface-hover: #FBF5F6;
+  --surface-tint: var(--c-blush);
+  --text: var(--c-ink);
+  --text-muted: var(--c-muted);
+  --text-accent: var(--c-maroon);      /* headings, links, active labels */
+  --accent: var(--c-maroon);           /* primary button background */
+  --accent-hover: var(--c-maroon-hover);
+  --on-accent: #FFFFFF;
+  --border: var(--c-line);
+  --border-strong: #D9C9CE;
+  --focus: var(--c-maroon);
+  --focus-ring: rgba(104, 31, 54, .18);
+  --disabled-bg: #EFE2E5;
+  --disabled-text: #9C9094;
+  --nav-bg: var(--c-wine);
+  --nav-text: var(--c-pink);
+  --nav-text-strong: #FFFFFF;
+  --nav-hover: rgba(255, 255, 255, .08);
+  --nav-active: rgba(232, 184, 194, .16);
+
+  /* ---- Status colors ---- */
+  --ok: #2E7D4F;
+  --warn: #A66A00;
+  --info: #2F63B5;
+  --bad: #B23A48;
+  --bad-soft: #FBE9EC;
+
+  /* ---- Typography ---- */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-base: 15px;
+  --fs-lg: 18px;
+  --fs-xl: 22px;
+  --fs-2xl: 28px;
+  --fs-3xl: 36px;
+  --fs-display: clamp(34px, 5vw, 54px);
+
+  /* ---- Spacing scale (4px base) ---- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 72px;
+
+  /* ---- Radius ---- */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 24px;
+  --r-pill: 999px;
+
+  /* ---- Elevation ---- */
+  --sh-sm: 0 1px 2px rgba(41, 20, 30, .06);
+  --sh-md: 0 6px 20px rgba(41, 20, 30, .10);
+  --sh-lg: 0 18px 44px rgba(41, 20, 30, .16);
+
+  /* ---- Motion ---- */
+  --ease: cubic-bezier(.4, 0, .2, 1);
+  --t-fast: .15s;
+  --t-base: .25s;
+  --t-slow: .35s;
+
+  /* ---- Layout ---- */
+  --container: 1080px;
+  --container-wide: 1600px;
+  --sidebar-w: 248px;
+  --sidebar-w-collapsed: 76px;
+
+  /* ---- Layers ---- */
+  --z-nav: 20;
+  --z-chat: 45;
+  --z-scrim: 40;
+  --z-drawer: 50;
+  --z-modal: 70;
+  --z-toast: 90;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1E1317;
+    --surface: #291A20;
+    --surface-hover: #33212A;
+    --surface-tint: #33202A;
+    --text: #F3E8EB;
+    --text-muted: #B8A5AB;
+    --text-accent: var(--c-pink);
+    --border: #3D2A31;
+    --border-strong: #503841;
+    --focus: var(--c-pink);
+    --focus-ring: rgba(232, 184, 194, .22);
+    --disabled-bg: #3A2A30;
+    --disabled-text: #7E6D73;
+    --ok: #5CC48A;
+    --warn: #E0A94A;
+    --info: #7FA8EE;
+    --bad: #F08A9A;
+    --bad-soft: #3A1D25;
+  }
+}
+
+/* ---- Reset and base ---- */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-pink) transparent;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: var(--fs-base) / 1.6 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+body.no-scroll { overflow: hidden; }
+img, svg { max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--text-accent); }
+p { margin: 0 0 var(--sp-3); }
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--text-accent);
+}
+h1 { font-size: var(--fs-3xl); }
+h2 { font-size: var(--fs-2xl); }
+h3 { font-size: var(--fs-xl); }
+h4 { font-size: var(--fs-lg); }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--c-pink); border-radius: var(--r-pill); }
+::-webkit-scrollbar-thumb:hover { background: var(--c-maroon); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
